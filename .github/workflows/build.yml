@@ -28,11 +28,8 @@ jobs:
           cache: true
 
       - name: Prepare Flutter project
-        run: |
-          if [ -f main.dart ]; then
-            mkdir -p lib
-            cp main.dart lib/main.dart
-          fi
+  run: |
+    flutter create --platforms=android .
 
           if [ ! -f pubspec.yaml ]; then
             flutter create --platforms=android .
