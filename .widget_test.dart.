@@ -1,0 +1,11 @@
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:soularab/main.dart';
+
+void main() {
+  testWidgets('SoulArab app loads', (WidgetTester tester) async {
+    await tester.pumpWidget(const SoulArabApp());
+
+    expect(find.text('SoulArab'), findsWidgets);
+  });
+}
