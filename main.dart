@@ -46,6 +46,19 @@ class _MainPageState extends State<MainPage> {
     setState(() => coins += amount);
   }
 
+  void open(Widget page) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => page),
+    );
+  }
+
+  void notice(String message) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(message)),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final pages = [
@@ -85,15 +98,18 @@ class _MainPageState extends State<MainPage> {
               icon: const Icon(Icons.notifications_none),
               onPressed: () => notice('لا توجد إشعارات جديدة'),
             ),
-            const SizedBox(width: 8),
           ],
         ),
-        body: pages[index],
+        body: IndexedStack(
+          index: index,
+          children: pages,
+        ),
         bottomNavigationBar: NavigationBar(
           backgroundColor: panel,
           selectedIndex: index,
           indicatorColor: purple.withOpacity(.25),
-          onDestinationSelected: (v) => setState(() => index = v),
+          onDestinationSelected: (v) =>
+              setState(() => index = v),
           destinations: const [
             NavigationDestination(
               icon: Icon(Icons.explore_outlined),
@@ -114,19 +130,6 @@ class _MainPageState extends State<MainPage> {
           ],
         ),
       ),
-    );
-  }
-
-  void open(Widget page) {
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (_) => page),
-    );
-  }
-
-  void notice(String message) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message)),
     );
   }
 }
@@ -168,7 +171,9 @@ class DiscoverPage extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 8),
-              const Text('عالمك العربي للتواصل والصداقة والمواهب'),
+              const Text(
+                'عالمك العربي للتواصل والصداقة والمواهب',
+              ),
               const SizedBox(height: 16),
               Text('💎 رصيدك: $coins كوينز'),
             ],
@@ -177,7 +182,10 @@ class DiscoverPage extends StatelessWidget {
         const SizedBox(height: 24),
         const Text(
           'الغرف الصوتية',
-          style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+          style: TextStyle(
+            fontSize: 22,
+            fontWeight: FontWeight.bold,
+          ),
         ),
         const SizedBox(height: 12),
         ...rooms.map((room) => Card(
@@ -185,14 +193,20 @@ class DiscoverPage extends StatelessWidget {
           child: ListTile(
             leading: CircleAvatar(
               backgroundColor: purple.withOpacity(.2),
-              child: Text(room[1], style: const TextStyle(fontSize: 24)),
+              child: Text(
+                room[1],
+                style: const TextStyle(fontSize: 24),
+              ),
             ),
             title: Text(
               room[0],
               style: const TextStyle(fontWeight: FontWeight.bold),
             ),
             subtitle: Text('👥 ${room[2]} متصل'),
-            trailing: const Icon(Icons.headphones, color: pink),
+            trailing: const Icon(
+              Icons.headphones,
+              color: pink,
+            ),
             onTap: () => Navigator.push(
               context,
               MaterialPageRoute(
@@ -218,7 +232,11 @@ class RoomPage extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Icon(Icons.headphones, size: 85, color: purple),
+            const Icon(
+              Icons.headphones,
+              size: 85,
+              color: purple,
+            ),
             const SizedBox(height: 15),
             Text(name, style: const TextStyle(fontSize: 24)),
             const SizedBox(height: 12),
@@ -246,7 +264,10 @@ class MessagesPage extends StatelessWidget {
       children: [
         Icon(Icons.forum_outlined, size: 75, color: purple),
         SizedBox(height: 15),
-        Text('الرسائل الخاصة', style: TextStyle(fontSize: 24)),
+        Text(
+          'الرسائل الخاصة',
+          style: TextStyle(fontSize: 24),
+        ),
         Text('ستظهر محادثاتك هنا'),
       ],
     ),
@@ -301,7 +322,10 @@ class ProfilePage extends StatelessWidget {
         const Center(
           child: Text(
             'حساب SoulArab',
-            style: TextStyle(fontSize: 23, fontWeight: FontWeight.bold),
+            style: TextStyle(
+              fontSize: 23,
+              fontWeight: FontWeight.bold,
+            ),
           ),
         ),
         const SizedBox(height: 8),
@@ -319,9 +343,18 @@ class ProfilePage extends StatelessWidget {
           title: 'محفظة الكوينزات',
           onTap: onCoins,
         ),
-        const OptionTile(icon: Icons.card_giftcard, title: 'الهدايا'),
-        const OptionTile(icon: Icons.settings, title: 'الإعدادات'),
-        const OptionTile(icon: Icons.security, title: 'الخصوصية والأمان'),
+        const OptionTile(
+          icon: Icons.card_giftcard,
+          title: 'الهدايا',
+        ),
+        const OptionTile(
+          icon: Icons.settings,
+          title: 'الإعدادات',
+        ),
+        const OptionTile(
+          icon: Icons.security,
+          title: 'الخصوصية والأمان',
+        ),
         const SizedBox(height: 15),
         ElevatedButton.icon(
           style: ElevatedButton.styleFrom(
@@ -357,10 +390,15 @@ class OptionTile extends StatelessWidget {
       child: ListTile(
         leading: Icon(icon, color: purple),
         title: Text(title),
-        trailing: const Icon(Icons.arrow_forward_ios, size: 15),
+        trailing: const Icon(
+          Icons.arrow_forward_ios,
+          size: 15,
+        ),
         onTap: onTap ?? () {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('$title: قيد التجهيز')),
+            SnackBar(
+              content: Text('$title: قيد التجهيز'),
+            ),
           );
         },
       ),
@@ -394,20 +432,30 @@ class VipPage extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          const Icon(Icons.workspace_premium, size: 75, color: pink),
+          const Icon(
+            Icons.workspace_premium,
+            size: 75,
+            color: pink,
+          ),
           const Center(child: Text('اختر مستوى VIP')),
           const SizedBox(height: 18),
           ...levels.map((level) => Card(
             color: panel,
             child: ListTile(
-              leading: const Icon(Icons.diamond, color: pink),
+              leading: const Icon(
+                Icons.diamond,
+                color: pink,
+              ),
               title: Text(level[0]),
               subtitle: Text(level[1]),
               trailing: const Icon(Icons.arrow_forward_ios),
               onTap: () {
-                onSelect(level[0]);
                 ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text('تم اختيار ${level[0]} تجريبياً')),
+                  const SnackBar(
+                    content: Text(
+                      'ترقية VIP تحتاج تفعيل الدفع والتحقق من الحساب.',
+                    ),
+                  ),
                 );
               },
             ),
@@ -434,14 +482,18 @@ class CoinsPage extends StatelessWidget {
     final packages = [1000, 5000, 10000, 50000, 100000];
 
     return Scaffold(
-      appBar: AppBar(title: const Text('محفظة الكوينزات')),
+      appBar: AppBar(
+        title: const Text('محفظة الكوينزات'),
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           Container(
             padding: const EdgeInsets.all(25),
             decoration: BoxDecoration(
-              gradient: const LinearGradient(colors: [purple, pink]),
+              gradient: const LinearGradient(
+                colors: [purple, pink],
+              ),
               borderRadius: BorderRadius.circular(20),
             ),
             child: Column(
@@ -459,19 +511,29 @@ class CoinsPage extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 20),
-          const Text('باقات الكوينزات',
-              style: TextStyle(fontSize: 21, fontWeight: FontWeight.bold)),
+          const Text(
+            'باقات الكوينزات',
+            style: TextStyle(
+              fontSize: 21,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
           ...packages.map((amount) => Card(
             color: panel,
             child: ListTile(
-              leading: const Icon(Icons.diamond, color: pink),
+              leading: const Icon(
+                Icons.diamond,
+                color: pink,
+              ),
               title: Text('$amount كوينز'),
               subtitle: const Text('باقة تجريبية'),
               trailing: ElevatedButton(
                 onPressed: () {
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(
-                      content: Text('الشراء الحقيقي يحتاج ربط بوابة دفع'),
+                      content: Text(
+                        'الشراء الحقيقي يحتاج ربط بوابة دفع.',
+                      ),
                     ),
                   );
                 },
@@ -484,7 +546,9 @@ class CoinsPage extends StatelessWidget {
             onPressed: () {
               onAdd(100);
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('أضيفت 100 كوينز تجريبية')),
+                const SnackBar(
+                  content: Text('أضيفت 100 كوينز للاختبار'),
+                ),
               );
             },
             child: const Text('إضافة 100 كوينز للاختبار'),
@@ -516,24 +580,34 @@ class OwnerPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('مركز إدارة SoulArab')),
+      appBar: AppBar(
+        title: const Text('مركز إدارة SoulArab'),
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           Container(
             padding: const EdgeInsets.all(22),
             decoration: BoxDecoration(
-              gradient: const LinearGradient(colors: [purple, pink]),
+              gradient: const LinearGradient(
+                colors: [purple, pink],
+              ),
               borderRadius: BorderRadius.circular(20),
             ),
             child: const Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(Icons.admin_panel_settings, size: 45),
+                Icon(
+                  Icons.admin_panel_settings,
+                  size: 45,
+                ),
                 SizedBox(height: 10),
                 Text(
                   'لوحة المالك',
-                  style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold),
+                  style: TextStyle(
+                    fontSize: 25,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 Text('التحكم بإدارة منصة SoulArab'),
               ],
@@ -543,9 +617,15 @@ class OwnerPage extends StatelessWidget {
           ...sections.map((section) => Card(
             color: panel,
             child: ListTile(
-              leading: Icon(section[1] as IconData, color: pink),
+              leading: Icon(
+                section[1] as IconData,
+                color: pink,
+              ),
               title: Text(section[0] as String),
-              trailing: const Icon(Icons.arrow_forward_ios, size: 15),
+              trailing: const Icon(
+                Icons.arrow_forward_ios,
+                size: 15,
+              ),
               onTap: () => Navigator.push(
                 context,
                 MaterialPageRoute(
@@ -558,7 +638,7 @@ class OwnerPage extends StatelessWidget {
           )),
           const SizedBox(height: 15),
           const Text(
-            'تنبيه: هذه لوحة تجريبية. يجب ربطها بخادم آمن للتحقق من هوية المالك وصلاحيات الإدارة.',
+            'هذه لوحة واجهة تجريبية. يلزم خادم آمن للتحقق من هوية المالك وصلاحيات الإدارة.',
             style: TextStyle(color: Colors.orange),
           ),
         ],
@@ -569,7 +649,11 @@ class OwnerPage extends StatelessWidget {
 
 class ManagementPage extends StatelessWidget {
   final String title;
-  const ManagementPage({super.key, required this.title});
+
+  const ManagementPage({
+    super.key,
+    required this.title,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -581,9 +665,16 @@ class ManagementPage extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Icon(Icons.settings_suggest, size: 75, color: purple),
+              const Icon(
+                Icons.settings_suggest,
+                size: 75,
+                color: purple,
+              ),
               const SizedBox(height: 15),
-              Text(title, style: const TextStyle(fontSize: 23)),
+              Text(
+                title,
+                style: const TextStyle(fontSize: 23),
+              ),
               const SizedBox(height: 12),
               const Text(
                 'هذا القسم جاهز لتوصيل وظائف الإدارة وقاعدة البيانات.',
