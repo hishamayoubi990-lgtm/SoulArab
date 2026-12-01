@@ -1,11 +1,13 @@
+
 import 'package:flutter/material.dart';
 
-void main() => runApp(const SoulArabApp());
+void main() {
+  runApp(const SoulArabApp());
+}
 
-const Color ink = Color(0xFF10101A);
-const Color panel = Color(0xFF1B1A29);
-const Color violet = Color(0xFF9B7BFF);
-const Color pink = Color(0xFFFF70B8);
+const Color purple = Color(0xFF8B5CF6);
+const Color dark = Color(0xFF100D1B);
+const Color pink = Color(0xFFFF4F91);
 
 class SoulArabApp extends StatelessWidget {
   const SoulArabApp({super.key});
@@ -17,28 +19,28 @@ class SoulArabApp extends StatelessWidget {
       title: 'SoulArab',
       theme: ThemeData(
         brightness: Brightness.dark,
-        scaffoldBackgroundColor: ink,
-        colorScheme: const ColorScheme.dark(
-          primary: violet,
-          secondary: pink,
-          surface: panel,
+        scaffoldBackgroundColor: dark,
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: purple,
+          brightness: Brightness.dark,
         ),
         useMaterial3: true,
-        fontFamily: 'Arial',
       ),
-      home: const MainShell(),
+      home: const HomePage(),
     );
   }
 }
 
-class MainShell extends StatefulWidget {
-  const MainShell({super.key});
+class HomePage extends StatefulWidget {
+  const HomePage({super.key});
+
   @override
-  State<MainShell> createState() => _MainShellState();
+  State<HomePage> createState() => _HomePageState();
 }
 
-class _MainShellState extends State<MainShell> {
-  int index = 0;
+class _HomePageState extends State<HomePage> {
+  int selected = 0;
+
   final pages = const [
     DiscoverPage(),
     MessagesPage(),
@@ -51,17 +53,47 @@ class _MainShellState extends State<MainShell> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        body: SafeArea(child: pages[index]),
+        appBar: AppBar(
+          backgroundColor: dark,
+          title: const Text(
+            'SoulArab',
+            style: TextStyle(
+              color: pink,
+              fontWeight: FontWeight.bold,
+              fontSize: 25,
+            ),
+          ),
+          actions: const [
+            Icon(Icons.notifications_none, color: Colors.white),
+            SizedBox(width: 18),
+          ],
+        ),
+        body: pages[selected],
         bottomNavigationBar: NavigationBar(
-          backgroundColor: panel,
-          indicatorColor: violet.withOpacity(.22),
-          selectedIndex: index,
-          onDestinationSelected: (value) => setState(() => index = value),
+          backgroundColor: const Color(0xFF1D182B),
+          selectedIndex: selected,
+          indicatorColor: purple.withOpacity(0.25),
+          onDestinationSelected: (value) {
+            setState(() => selected = value);
+          },
           destinations: const [
-            NavigationDestination(icon: Icon(Icons.explore_outlined), selectedIcon: Icon(Icons.explore), label: 'اكتشف'),
-            NavigationDestination(icon: Icon(Icons.chat_bubble_outline), selectedIcon: Icon(Icons.chat_bubble), label: 'الرسائل'),
-            NavigationDestination(icon: Icon(Icons.people_outline), selectedIcon: Icon(Icons.people), label: 'الأصدقاء'),
-            NavigationDestination(icon: Icon(Icons.person_outline), selectedIcon: Icon(Icons.person), label: 'حسابي'),
+            NavigationDestination(
+              icon: Icon(Icons.explore_outlined),
+              selectedIcon: Icon(Icons.explore, color: purple),
+              label: 'اكتشف',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.chat_bubble_outline),
+              label: 'الرسائل',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.people_outline),
+              label: 'الأصدقاء',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.person_outline),
+              label: 'حسابي',
+            ),
           ],
         ),
       ),
@@ -72,130 +104,271 @@ class _MainShellState extends State<MainShell> {
 class DiscoverPage extends StatelessWidget {
   const DiscoverPage({super.key});
 
+  final rooms = const [
+    ['سهرة الأصدقاء', 'غرفة للتعارف والدردشة', '🎉', '24'],
+    ['قهوة الصباح', 'تعارف وأحاديث جميلة', '☕', '16'],
+    ['مساحة المواهب', 'غنّ وشارك موهبتك', '🎤', '32'],
+    ['عالم الموسيقى', 'استمتع بالأغاني والأصوات', '🎵', '18'],
+    ['أصدقاء العرب', 'تواصل مع أصدقاء من كل بلد', '🌍', '41'],
+    ['ليالي السمر', 'أجمل السهرات العربية', '🌙', '27'],
+  ];
+
   @override
   Widget build(BuildContext context) {
     return ListView(
-      padding: const EdgeInsets.fromLTRB(18, 16, 18, 24),
+      padding: const EdgeInsets.all(16),
       children: [
-        Row(children: [
-          const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('SoulArab', style: TextStyle(fontSize: 27, fontWeight: FontWeight.w900, letterSpacing: .3)),
-            SizedBox(height: 3),
-            Text('صوتك.. عالمك.. أصدقاؤك', style: TextStyle(color: Colors.white60)),
-          ])),
-          IconButton(onPressed: () {}, icon: const Icon(Icons.notifications_none_rounded, size: 27)),
-          const CircleAvatar(backgroundColor: violet, child: Icon(Icons.person, color: Colors.white)),
-        ]),
-        const SizedBox(height: 22),
         Container(
-          padding: const EdgeInsets.all(18),
+          padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
+            gradient: const LinearGradient(
+              colors: [purple, Color(0xFF3B1D66), pink],
+            ),
             borderRadius: BorderRadius.circular(22),
-            gradient: const LinearGradient(colors: [Color(0xFF6548B8), Color(0xFFB34E91)], begin: Alignment.topRight, end: Alignment.bottomLeft),
           ),
-          child: const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('أهلاً بك في عالم SoulArab', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
-            SizedBox(height: 6),
-            Text('اكتشف مجتمعات جديدة، وشارك صوتك مع أصدقاء من كل مكان.'),
-            SizedBox(height: 15),
-            Row(children: [Icon(Icons.graphic_eq), SizedBox(width: 7), Text('اكتشف الغرف النشطة')]),
-          ]),
+          child: const Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('أهلاً بك في SoulArab',
+                  style: TextStyle(fontSize: 23,
+                      fontWeight: FontWeight.bold)),
+              SizedBox(height: 8),
+              Text('عالمك العربي للتواصل والصداقة والمواهب'),
+              SizedBox(height: 15),
+              Text('اكتشف غرفاً جديدة وتعرّف على أصدقاء'),
+            ],
+          ),
         ),
         const SizedBox(height: 24),
-        const SectionTitle(title: 'الغرف الصوتية', action: 'عرض الكل'),
+        const Text('الغرف الصوتية',
+            style: TextStyle(fontSize: 21,
+                fontWeight: FontWeight.bold)),
         const SizedBox(height: 12),
-        const RoomCard(title: 'سهرة الأصدقاء 🎙️', subtitle: 'دردشة • موسيقى • تعارف', members: '128', seats: '16 مقعداً', color: Color(0xFF6548B8)),
-        const RoomCard(title: 'قهوة الصباح ☕', subtitle: 'حوارات وأصدقاء جدد', members: '76', seats: '16 مقعداً', color: Color(0xFF285F75)),
-        const RoomCard(title: 'مساحة المواهب ⭐', subtitle: 'غناء • شعر • تحديات', members: '54', seats: '16 مقعداً', color: Color(0xFF8A456C)),
+        ...rooms.map((room) => Card(
+          color: const Color(0xFF211B30),
+          margin: const EdgeInsets.only(bottom: 12),
+          shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(18)),
+          child: ListTile(
+            contentPadding: const EdgeInsets.all(12),
+            leading: CircleAvatar(
+              radius: 27,
+              backgroundColor: purple.withOpacity(0.2),
+              child: Text(room[2],
+                  style: const TextStyle(fontSize: 25)),
+            ),
+            title: Text(room[0],
+                style: const TextStyle(fontWeight: FontWeight.bold)),
+            subtitle: Text('${room[1]}\n👥 ${room[3]} متصل'),
+            isThreeLine: true,
+            trailing: const Icon(Icons.headphones, color: pink),
+            onTap: () => ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text('الغرف الصوتية الحقيقية قيد التطوير'),
+              ),
+            ),
+          ),
+        )),
+      ],
+    );
+  }
+}
+
+class MessagesPage extends StatelessWidget {
+  const MessagesPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(Icons.forum_outlined, size: 75, color: purple),
+          SizedBox(height: 15),
+          Text('رسائلك الخاصة',
+              style: TextStyle(fontSize: 23,
+                  fontWeight: FontWeight.bold)),
+          SizedBox(height: 8),
+          Text('ستظهر محادثاتك هنا'),
+        ],
+      ),
+    );
+  }
+}
+
+class FriendsPage extends StatelessWidget {
+  const FriendsPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(Icons.people_alt_outlined, size: 75, color: purple),
+          SizedBox(height: 15),
+          Text('الأصدقاء',
+              style: TextStyle(fontSize: 23,
+                  fontWeight: FontWeight.bold)),
+          SizedBox(height: 8),
+          Text('قائمة أصدقائك ستظهر هنا'),
+        ],
+      ),
+    );
+  }
+}
+
+class ProfilePage extends StatelessWidget {
+  const ProfilePage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView(
+      padding: const EdgeInsets.all(20),
+      children: [
         const SizedBox(height: 20),
-        const SectionTitle(title: 'نشاط المجتمع', action: 'المزيد'),
-        const SizedBox(height: 10),
-        Container(
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(color: panel, borderRadius: BorderRadius.circular(18)),
-          child: const Row(children: [
-            CircleAvatar(backgroundColor: Color(0xFF3B315B), child: Icon(Icons.auto_awesome, color: violet)),
-            SizedBox(width: 12),
-            Expanded(child: Text('قريباً: منشورات المجتمع والتحديات اليومية', style: TextStyle(fontWeight: FontWeight.w600))),
-          ]),
+        const CircleAvatar(
+          radius: 48,
+          backgroundColor: purple,
+          child: Icon(Icons.person, size: 55),
+        ),
+        const SizedBox(height: 14),
+        const Center(
+          child: Text('حساب SoulArab',
+              style: TextStyle(fontSize: 23,
+                  fontWeight: FontWeight.bold)),
+        ),
+        const SizedBox(height: 25),
+        const ProfileOption(icon: Icons.wallet,
+            title: 'محفظة الكوينزات'),
+        const ProfileOption(icon: Icons.card_giftcard,
+            title: 'الهدايا'),
+        const ProfileOption(icon: Icons.settings,
+            title: 'الإعدادات'),
+        const ProfileOption(icon: Icons.security,
+            title: 'الخصوصية والأمان'),
+        const SizedBox(height: 25),
+        ElevatedButton.icon(
+          style: ElevatedButton.styleFrom(
+            backgroundColor: purple,
+            foregroundColor: Colors.white,
+            padding: const EdgeInsets.all(16),
+          ),
+          icon: const Icon(Icons.admin_panel_settings),
+          label: const Text('لوحة إدارة المالك'),
+          onPressed: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => const OwnerDashboardPage(),
+              ),
+            );
+          },
         ),
       ],
     );
   }
 }
 
-class SectionTitle extends StatelessWidget {
-  final String title;
-  final String action;
-  const SectionTitle({super.key, required this.title, required this.action});
-  @override
-  Widget build(BuildContext context) => Row(children: [
-    Expanded(child: Text(title, style: const TextStyle(fontSize: 19, fontWeight: FontWeight.bold))),
-    Text(action, style: const TextStyle(color: violet, fontWeight: FontWeight.w600)),
-  ]);
-}
-
-class RoomCard extends StatelessWidget {
-  final String title, subtitle, members, seats;
-  final Color color;
-  const RoomCard({super.key, required this.title, required this.subtitle, required this.members, required this.seats, required this.color});
-  @override
-  Widget build(BuildContext context) => Container(
-    margin: const EdgeInsets.only(bottom: 11),
-    padding: const EdgeInsets.all(15),
-    decoration: BoxDecoration(
-      color: panel,
-      borderRadius: BorderRadius.circular(19),
-      border: Border.all(color: Colors.white.withOpacity(.06)),
-    ),
-    child: Row(children: [
-      Container(width: 54, height: 54, decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(16)), child: const Icon(Icons.mic, size: 27)),
-      const SizedBox(width: 12),
-      Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(title, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-        const SizedBox(height: 4),
-        Text(subtitle, style: const TextStyle(color: Colors.white60, fontSize: 12)),
-        const SizedBox(height: 7),
-        Row(children: [const Icon(Icons.people_alt_outlined, size: 14, color: violet), const SizedBox(width: 4), Text(members, style: const TextStyle(fontSize: 11, color: Colors.white70)), const SizedBox(width: 12), const Icon(Icons.event_seat_outlined, size: 14, color: pink), const SizedBox(width: 4), Text(seats, style: const TextStyle(fontSize: 11, color: Colors.white70))]),
-      ])),
-      const Icon(Icons.arrow_back_ios_new, size: 15, color: Colors.white54),
-    ]),
-  );
-}
-
-class MessagesPage extends StatelessWidget {
-  const MessagesPage({super.key});
-  @override
-  Widget build(BuildContext context) => const SimplePage(icon: Icons.chat_bubble_outline, title: 'الرسائل', subtitle: 'ستظهر محادثاتك الخاصة هنا بعد تسجيل الدخول وربط الخدمة.');
-}
-
-class FriendsPage extends StatelessWidget {
-  const FriendsPage({super.key});
-  @override
-  Widget build(BuildContext context) => const SimplePage(icon: Icons.people_outline, title: 'الأصدقاء', subtitle: 'ابحث عن أصدقاء جدد وتابع نشاط مجتمعك.');
-}
-
-class ProfilePage extends StatelessWidget {
-  const ProfilePage({super.key});
-  @override
-  Widget build(BuildContext context) => const SimplePage(icon: Icons.account_circle_outlined, title: 'حسابي', subtitle: 'ملفك الشخصي ومحفظتك وإعدادات الحساب ستظهر هنا.');
-}
-
-class SimplePage extends StatelessWidget {
+class ProfileOption extends StatelessWidget {
   final IconData icon;
-  final String title, subtitle;
-  const SimplePage({super.key, required this.icon, required this.title, required this.subtitle});
+  final String title;
+
+  const ProfileOption({
+    super.key,
+    required this.icon,
+    required this.title,
+  });
+
   @override
-  Widget build(BuildContext context) => Center(
-    child: Padding(
-      padding: const EdgeInsets.all(30),
-      child: Column(mainAxisSize: MainAxisSize.min, children: [
-        Icon(icon, size: 62, color: violet),
-        const SizedBox(height: 18),
-        Text(title, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
-        const SizedBox(height: 9),
-        Text(subtitle, textAlign: TextAlign.center, style: const TextStyle(color: Colors.white60, height: 1.5)),
-      ]),
-    ),
-  );
+  Widget build(BuildContext context) {
+    return Card(
+      color: const Color(0xFF211B30),
+      child: ListTile(
+        leading: Icon(icon, color: purple),
+        title: Text(title),
+        trailing: const Icon(Icons.arrow_forward_ios, size: 15),
+      ),
+    );
+  }
+}
+
+class OwnerDashboardPage extends StatelessWidget {
+  const OwnerDashboardPage({super.key});
+
+  final sections = const [
+    ['المستخدمون والصلاحيات', Icons.people],
+    ['الوكلاء والوكالات', Icons.business],
+    ['الكوينزات والمحفظة', Icons.monetization_on],
+    ['المدفوعات والأرباح', Icons.payments],
+    ['مراقبة المخالفات والحظر', Icons.gavel],
+    ['إدارة الغرف الصوتية', Icons.headphones],
+    ['مستويات الوكالات والمكافآت', Icons.emoji_events],
+    ['إعدادات المنصة والدول', Icons.public],
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('إدارة SoulArab'),
+        backgroundColor: const Color(0xFF211B30),
+      ),
+      body: Directionality(
+        textDirection: TextDirection.rtl,
+        child: ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            Container(
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                gradient: const LinearGradient(
+                  colors: [purple, Color(0xFF41216A)],
+                ),
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: const Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(Icons.admin_panel_settings, size: 40),
+                  SizedBox(height: 12),
+                  Text('لوحة المالك',
+                      style: TextStyle(fontSize: 25,
+                          fontWeight: FontWeight.bold)),
+                  Text('مركز إدارة منصة SoulArab'),
+                ],
+              ),
+            ),
+            const SizedBox(height: 20),
+            ...sections.map((section) => Card(
+              color: const Color(0xFF211B30),
+              margin: const EdgeInsets.only(bottom: 10),
+              child: ListTile(
+                leading: Icon(section[1] as IconData,
+                    color: pink, size: 28),
+                title: Text(section[0] as String),
+                trailing: const Icon(Icons.arrow_forward_ios,
+                    size: 15),
+                onTap: () {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text(
+                        'قسم ${section[0]}: يحتاج إلى ربط قاعدة البيانات',
+                      ),
+                    ),
+                  );
+                },
+              ),
+            )),
+            const SizedBox(height: 15),
+            const Text(
+              'تنبيه: هذه لوحة واجهة تجريبية. حماية صلاحيات المالك '
+              'والتحكم الفعلي بالمستخدمين والأموال تتطلب خادماً آمناً.',
+              style: TextStyle(color: Colors.orange, fontSize: 13),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
